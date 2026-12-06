@@ -115,12 +115,12 @@ XML
 Package: curslink
 Version: ${version//-/\~}
 Architecture: $arch
-Maintainer: Curslink <https://github.com/kylepantall/Curslink>
+Maintainer: Curslink <https://github.com/orimovo/Curslink>
 Section: utils
 Priority: optional
 Installed-Size: $(du -sk "$pkg/opt" | cut -f1)
 Recommends: libegl1, libgles2, libxcb-cursor0, libxkbcommon-x11-0
-Homepage: https://github.com/kylepantall/Curslink
+Homepage: https://github.com/orimovo/Curslink
 Description: Look at a device and your mouse and keyboard follow
  Gaze and edge based mouse and keyboard switching between computers.
 CONTROL

@@ -20,7 +20,7 @@ import java.security.MessageDigest
  * public, so no token is needed. Installing is the app's part.
  */
 object Updates {
-    const val REPO = "kylepantall/Curslink"
+    const val REPO = "orimovo/Curslink"
     const val LATEST_API = "https://api.github.com/repos/$REPO/releases/latest"
     const val SUMS_NAME = "SHA256SUMS.txt"
     private const val APK_SUFFIX = "-android.apk"

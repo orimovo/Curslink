@@ -9,7 +9,7 @@ notices which screen you're looking at and sends your pointer and typing
 there. Or push the pointer off the edge of one screen and it pops out on the
 next computer, with a quick "pop" or "blink" so you always see where it went.
 
-[**Download the latest release**](https://github.com/kylepantall/Curslink/releases/latest) ·
+[**Download the latest release**](https://github.com/orimovo/Curslink/releases/latest) ·
 [How it works](#how-it-works) · [Getting started](#getting-started) ·
 [FAQ](#faq)
 
@@ -31,7 +31,7 @@ next computer, with a quick "pop" or "blink" so you always see where it went.
 * **Keeps itself up to date**, with every download checked before it installs.
 
 > Curslink is young (0.x). It works day to day, but expect rough edges, and
-> please [open an issue](https://github.com/kylepantall/Curslink/issues)
+> please [open an issue](https://github.com/orimovo/Curslink/issues)
 > when you hit one.
 
 ## How it works
@@ -79,7 +79,7 @@ next computer, with a quick "pop" or "blink" so you always see where it went.
 | macOS (Apple silicon) | `curslink-X.Y.Z-macos-arm64.pkg` | Installs `Curslink.app` to `/Applications` and `curslink` to `/usr/local/bin` |
 | Debian / Ubuntu | `curslink-X.Y.Z-linux-x64.deb` | `sudo apt install ./curslink-*.deb` |
 
-Get them from the [latest release](https://github.com/kylepantall/Curslink/releases/latest).
+Get them from the [latest release](https://github.com/orimovo/Curslink/releases/latest).
 They include everything, so you don't need Python. Portable `.zip` and
 `.tar.gz` builds are there too if you'd rather not install.
 
@@ -215,8 +215,8 @@ Try the animations with `curslink overlay-test --effect pop`.
 Prefer Python? With Python 3.13+:
 
 ```bash
-pip install "curslink @ git+https://github.com/kylepantall/Curslink"          # every device
-pip install "curslink[gaze] @ git+https://github.com/kylepantall/Curslink"    # host, for the camera
+pip install "curslink @ git+https://github.com/orimovo/Curslink"          # every device
+pip install "curslink[gaze] @ git+https://github.com/orimovo/Curslink"    # host, for the camera
 ```
 
 ### Updates
@@ -348,7 +348,7 @@ password.
 
 ## Contributing
 
-Bug reports and ideas are welcome in [issues](https://github.com/kylepantall/Curslink/issues). To work on Curslink:
+Bug reports and ideas are welcome in [issues](https://github.com/orimovo/Curslink/issues). To work on Curslink:
 
 
 ```bash
