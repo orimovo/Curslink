@@ -6,7 +6,23 @@ on:
   pull_request:
 
 jobs:
+  # Docs-only pull requests skip the heavy jobs; ci-ok still reports.
+  # LICENSE goes into the package (license-files in pyproject.toml), so it counts as code.
+  changes:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      code: ${{ steps.c.outputs.code }}
+    steps:
+      - id: c
+        uses: orimovo/mergify-config/changes@v1
+        with:
+          code-paths: |
+            LICENSE
   test:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     strategy:
       fail-fast: false
       matrix:
@@ -27,3 +43,13 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
       - run: python -m curslink check -c examples/curslink.toml
+  # The one check the organization ruleset requires. It runs always, so a
+  # failed or cancelled job above turns it red instead of leaving it skipped.
+  ci-ok:
+    if: always()
+    needs: [changes, test]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: orimovo/mergify-config/ci-ok@v1
+        with:
+          needs: ${{ toJSON(needs) }}
