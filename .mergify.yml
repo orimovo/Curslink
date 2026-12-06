@@ -1,0 +1,14 @@
+# Queue policy lives in orimovo/mergify-config. Mark a pull request ready and
+# Mergify merges it once ci-ok is green. CI here is slow, so up to five pull
+# requests are tested together.
+extends: mergify-config
+queue_rules:
+  - name: default
+    queue_conditions:
+      - base~=^(main|master)$
+      - -draft
+      - -conflict
+      - label!=do-not-merge
+    merge_method: squash
+    batch_size: 5
+    batch_max_wait_time: 10 seconds
