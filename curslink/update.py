@@ -48,7 +48,7 @@ from curslink.net.trust import https_context
 
 log = logging.getLogger(__name__)
 
-REPO = "kylepantall/Curslink"
+REPO = "orimovo/Curslink"
 API = f"https://api.github.com/repos/{REPO}/releases"
 SUMS_NAME = "SHA256SUMS.txt"
 # Set to anything to switch updates off without touching the config. The
