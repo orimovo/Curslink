@@ -326,7 +326,7 @@ def cmd_update(args) -> int:
     if args.check:
         return 0
     if kind is None:
-        print('This copy runs from source; update it with: pip install -U "curslink[gaze] @ git+https://github.com/orimovo/Curslink"')
+        print(f'This copy runs from source; update it with: pip install -U "curslink[gaze] @ git+https://github.com/{update.REPO}"')
         return 0
     if not args.yes:
         if not sys.stdin.isatty():

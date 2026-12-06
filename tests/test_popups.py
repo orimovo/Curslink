@@ -6,6 +6,7 @@ import json
 import pytest
 
 from conftest import FakeCapture, FakeOverlay, FakeSink, FakeTransport
+from curslink.autostart import APP_ID
 from curslink.gaze.zones import Target
 from curslink.isolink import ChatDrag, IsolinkLink
 from curslink.net.client import AgentSession
@@ -78,7 +79,7 @@ async def test_link_asks_for_windows_keeps_the_secret_and_hears_drags(tmp_path):
     link.on_change = lambda: changes.append(link.dragging)
     await connected(link)
     hello = isolink.hellos[0]
-    assert hello["app"]["id"] == "io.github.orimovo.curslink" and hello["capabilities"] == ["windows"]
+    assert hello["app"]["id"] == APP_ID and hello["capabilities"] == ["windows"]
     assert "token" not in hello
     assert token.read_text() == "secret"
     assert link.ready and link.me == "h_me"
