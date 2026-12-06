@@ -25,6 +25,9 @@ trap 'rm -rf "$stage"' EXIT
 name="curslink-$version-$platform"
 # 1.2.3-rc.1 -> 1.2.3, for fields that only take numbers.
 numeric=${version%%[-+]*}
+# The GitHub repository (owner/name) and the app's identifier: named here once.
+repo=${GITHUB_REPOSITORY:-orimovo/Curslink}
+app_id=io.github.orimovo.curslink
 
 case "$platform" in
   windows-*)
@@ -64,7 +67,7 @@ case "$platform" in
     if [ "$identity" != - ]; then
       codesign --force --deep --sign "$identity" "$bundle"
     fi
-    codesign --force --sign "$identity" --identifier io.github.orimovo.curslink.app "$bundle"
+    codesign --force --sign "$identity" --identifier "$app_id.app" "$bundle"
     codesign --verify --deep --strict "$bundle"
     cp "$here/macos/preinstall" "$stage/scripts/preinstall"
     chmod +x "$stage/scripts/preinstall"
@@ -77,7 +80,7 @@ case "$platform" in
       --component-plist "$stage/components.plist" \
       --install-location / \
       --scripts "$stage/scripts" \
-      --identifier io.github.orimovo.curslink \
+      --identifier "$app_id" \
       --version "$numeric" \
       "$stage/component.pkg"
     # A product archive gets the standard installer window and a title.
@@ -88,8 +91,8 @@ case "$platform" in
   <options customize="never" require-scripts="false" hostArchitectures="arm64"/>
   <domains enable_localSystem="true"/>
   <choices-outline><line choice="default"/></choices-outline>
-  <choice id="default" title="Curslink"><pkg-ref id="io.github.orimovo.curslink"/></choice>
-  <pkg-ref id="io.github.orimovo.curslink" version="$numeric">component.pkg</pkg-ref>
+  <choice id="default" title="Curslink"><pkg-ref id="$app_id"/></choice>
+  <pkg-ref id="$app_id" version="$numeric">component.pkg</pkg-ref>
 </installer-gui-script>
 XML
     productbuild --distribution "$stage/distribution.xml" --package-path "$stage" "$out/$name.pkg"
@@ -115,12 +118,12 @@ XML
 Package: curslink
 Version: ${version//-/\~}
 Architecture: $arch
-Maintainer: Curslink <https://github.com/orimovo/Curslink>
+Maintainer: Curslink <https://github.com/$repo>
 Section: utils
 Priority: optional
 Installed-Size: $(du -sk "$pkg/opt" | cut -f1)
 Recommends: libegl1, libgles2, libxcb-cursor0, libxkbcommon-x11-0
-Homepage: https://github.com/orimovo/Curslink
+Homepage: https://github.com/$repo
 Description: Look at a device and your mouse and keyboard follow
  Gaze and edge based mouse and keyboard switching between computers.
 CONTROL

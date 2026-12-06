@@ -27,12 +27,14 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
+from curslink.autostart import APP_ID
+
 log = logging.getLogger(__name__)
 
 CONNECT_HOST = "127.0.0.1"
 CONNECT_PORT = 47231
 PROTOCOL = 1
-APP = {"id": "io.github.orimovo.curslink", "name": "Curslink", "publisher": "orimovo"}
+APP = {"id": APP_ID, "name": "Curslink", "publisher": "orimovo"}
 WINDOWS = "windows"
 RETRY_S = 5.0            # Isolink isn't running: look again this often
 CALL_TIMEOUT_S = 5.0
